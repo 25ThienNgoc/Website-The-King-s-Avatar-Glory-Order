@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Sản Phẩm')}"></th:block></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<div class="container my-4" style="max-width:640px">
+    <h2 class="section-title" th:text="${product.id == null ? 'Thêm Sản Phẩm' : 'Sửa Sản Phẩm'}"></h2>
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <form th:action="@{/admin/products/save}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <input type="hidden" name="id" th:value="${product.id}"/>
+                <div class="row g-3">
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Tên sản phẩm</label>
+                        <input type="text" name="name" class="form-control" th:value="${product.name}" required/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Loại sản phẩm</label>
+                        <select name="category" class="form-select" required>
+                            <option th:each="c : ${categories}" th:value="${c.code}" th:text="${c.name}"
+                                    th:selected="${product.category == c.code}"></option>
+                        </select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Đường dẫn ảnh</label>
+                        <input type="text" name="image" class="form-control" th:value="${product.image}" placeholder="/images/..."/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Giá gốc (đ)</label>
+                        <input type="number" name="priceOld" class="form-control" th:value="${product.priceOld}" required/>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-bold">Giá bán (đ)</label>
+                        <input type="number" name="priceNew" class="form-control" th:value="${product.priceNew}" required/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Tồn kho</label>
+                        <input type="number" name="stock" class="form-control" th:value="${product.stock}"/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Đã bán</label>
+                        <input type="number" name="sold" class="form-control" th:value="${product.sold}"/>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-bold">Phí ship</label>
+                        <input type="text" name="ship" class="form-control" th:value="${product.ship}"/>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-bold">Mô tả</label>
+                        <textarea name="description" class="form-control" rows="3" th:text="${product.description}"></textarea>
+                    </div>
+                    <div class="col-12 d-flex gap-2">
+                        <button type="submit" class="btn btn-danger"><i class="bi bi-save me-1"></i>Lưu</button>
+                        <a th:href="@{/admin/products}" class="btn btn-outline-secondary">Hủy</a>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

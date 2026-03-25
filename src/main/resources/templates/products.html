@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Danh Mục Sản Phẩm')}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="cart-toast">
+    <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body"><i class="bi bi-check-circle me-2"></i>Đã thêm vào giỏ hàng!</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-3 my-3">
+    <div class="row g-3">
+
+        <!-- SIDEBAR -->
+        <div class="col-12 col-md-2">
+            <form th:action="@{/products}" method="get">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-header bg-danger text-white fw-bold py-2 small">
+                        <i class="bi bi-funnel me-1"></i>Lọc Sản Phẩm
+                    </div>
+                    <div class="card-body p-2">
+                        <p class="fw-bold mb-1 small text-muted text-uppercase" style="font-size:.7rem">Danh Mục</p>
+                        <div class="d-flex flex-column gap-1 mb-3">
+                            <div th:each="cat : ${ {'','mockhoa','huyhieu','standee','pola','banphim','figure','card','shikishi','ve'} }"
+                                 class="form-check mb-0">
+                                <input class="form-check-input" type="radio" name="category"
+                                       th:value="${cat}"
+                                       th:id="${'cat-' + cat}"
+                                       th:checked="${(selectedCategory == null and cat == '') or selectedCategory == cat}"/>
+                                <label class="form-check-label small" th:for="${'cat-' + cat}" th:text="${
+                                    cat == ''        ? 'Tất Cả' :
+                                    cat == 'mockhoa' ? 'Móc Khóa' :
+                                    cat == 'huyhieu' ? 'Huy Hiệu' :
+                                    cat == 'standee' ? 'Standee' :
+                                    cat == 'pola'    ? 'Pola' :
+                                    cat == 'banphim' ? 'Bàn Phím' :
+                                    cat == 'figure'  ? 'Figure' :
+                                    cat == 'card'    ? 'Card' :
+                                    cat == 'shikishi'? 'Shikishi' : 'Vé'}">
+                                </label>
+                            </div>
+                        </div>
+
+                        <p class="fw-bold mb-1 small text-muted text-uppercase" style="font-size:.7rem">Khoảng Giá</p>
+                        <input type="number" name="minPrice" class="form-control form-control-sm mb-1"
+                               placeholder="Từ (đ)" th:value="${minPrice}"/>
+                        <input type="number" name="maxPrice" class="form-control form-control-sm mb-3"
+                               placeholder="Đến (đ)" th:value="${maxPrice}"/>
+
+                        <p class="fw-bold mb-1 small text-muted text-uppercase" style="font-size:.7rem">Sắp Xếp</p>
+                        <select name="sort" class="form-select form-select-sm mb-3">
+                            <option value=""           th:selected="${sort == null or sort == ''}">Mặc định</option>
+                            <option value="price_asc"  th:selected="${sort == 'price_asc'}">Giá tăng dần</option>
+                            <option value="price_desc" th:selected="${sort == 'price_desc'}">Giá giảm dần</option>
+                            <option value="sold"       th:selected="${sort == 'sold'}">Bán chạy</option>
+                        </select>
+
+                        <div class="d-grid gap-1">
+                            <button type="submit" class="btn btn-danger btn-sm">Áp dụng</button>
+                            <a th:href="@{/products}" class="btn btn-outline-secondary btn-sm">Xóa lọc</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- PRODUCT GRID -->
+        <div class="col-12 col-md-10">
+            <div th:if="${products == null or products.isEmpty()}" class="text-center py-5 text-muted">
+                <i class="bi bi-search display-4"></i>
+                <p class="mt-2">Không tìm thấy sản phẩm phù hợp.</p>
+            </div>
+            <div class="row row-cols-2 row-cols-sm-3 row-cols-md-3 row-cols-lg-4 row-cols-xl-5 g-3">
+                <div th:each="product : ${products}" class="col">
+                    <div class="card product-card h-100 shadow-sm border-0">
+                        <a th:href="@{/products/{id}(id=${product.id})}">
+                            <img th:src="${product.image}" th:alt="${product.name}" class="card-img-top"/>
+                        </a>
+                        <div class="card-body p-2 d-flex flex-column">
+                            <a th:href="@{/products/{id}(id=${product.id})}"
+                               class="small fw-bold text-dark text-decoration-none lh-sm mb-1"
+                               th:text="${product.name}">Tên sản phẩm</a>
+                            <div class="mt-auto">
+                                <div class="price-old" th:text="${#numbers.formatInteger(product.priceOld,0,'COMMA') + 'đ'}"></div>
+                                <div class="price-new" th:text="${#numbers.formatInteger(product.priceNew,0,'COMMA') + 'đ'}"></div>
+                            </div>
+                            <div class="d-grid gap-1 mt-2">
+                                <a sec:authorize="isAuthenticated()"
+                                   th:href="@{/checkout/buy/{id}(id=${product.id})}"
+                                   class="btn btn-danger btn-sm">Mua ngay</a>
+                                <a sec:authorize="!isAuthenticated()"
+                                   th:href="@{/login}" class="btn btn-danger btn-sm">Mua ngay</a>
+                                <button sec:authorize="isAuthenticated()"
+                                        class="btn btn-outline-danger btn-sm btn-add-cart"
+                                        th:data-id="${product.id}" th:data-name="${product.name}"
+                                        th:data-img="${product.image}" th:data-price="${product.priceNew}">
+                                    <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                                </button>
+                                <a sec:authorize="!isAuthenticated()" th:href="@{/login}"
+                                   class="btn btn-outline-secondary btn-sm">
+                                    <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button id="backToTop" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

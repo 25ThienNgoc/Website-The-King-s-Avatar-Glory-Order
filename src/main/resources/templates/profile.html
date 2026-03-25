@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Hồ Sơ Cá Nhân')}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container my-5" style="max-width:560px">
+    <h2 class="section-title">Hồ Sơ Cá Nhân</h2>
+
+    <div th:if="${success}" class="alert alert-success">
+        <i class="bi bi-check-circle me-1"></i><span th:text="${success}"></span>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body p-4">
+            <form th:action="@{/profile/update}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Tên đăng nhập</label>
+                    <input type="text" class="form-control" th:value="${user.username}" disabled/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Email</label>
+                    <input type="email" name="email" class="form-control" th:value="${user.email}" required/>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Số điện thoại</label>
+                    <input type="text" name="phone" class="form-control" th:value="${user.phone}"/>
+                </div>
+                <hr/>
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Mật khẩu mới <span class="text-muted fw-normal">(để trống nếu không đổi)</span></label>
+                    <input type="password" name="newPassword" class="form-control" placeholder="Nhập mật khẩu mới..."/>
+                </div>
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-danger">
+                        <i class="bi bi-save me-1"></i>Lưu thay đổi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

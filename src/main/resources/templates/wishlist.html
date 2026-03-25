@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><th:block th:replace="~{fragments/layout :: head('Yêu Thích')}"></th:block></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<div class="container my-4">
+    <h2 class="section-title">Sản Phẩm Yêu Thích</h2>
+
+    <div th:if="${items.isEmpty()}" class="text-center py-5 text-muted">
+        <i class="bi bi-heart display-3"></i>
+        <p class="mt-2">Chưa có sản phẩm yêu thích nào.</p>
+        <a th:href="@{/products}" class="btn btn-danger">Khám phá ngay</a>
+    </div>
+
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+        <div th:each="w : ${items}" class="col">
+            <div class="card product-card h-100 shadow-sm border-0">
+                <a th:href="@{/products/{id}(id=${w.product.id})}">
+                    <img th:src="${w.product.image}" th:alt="${w.product.name}" class="card-img-top"/>
+                </a>
+                <div class="card-body p-2 d-flex flex-column">
+                    <a th:href="@{/products/{id}(id=${w.product.id})}"
+                       class="small fw-bold text-dark text-decoration-none lh-sm mb-1"
+                       th:text="${w.product.name}"></a>
+                    <div class="mt-auto">
+                        <div class="price-old" th:text="${#numbers.formatInteger(w.product.priceOld,0,'COMMA') + 'đ'}"></div>
+                        <div class="price-new" th:text="${#numbers.formatInteger(w.product.priceNew,0,'COMMA') + 'đ'}"></div>
+                    </div>
+                    <div class="d-grid gap-1 mt-2">
+                        <a th:href="@{/checkout/buy/{id}(id=${w.product.id})}" class="btn btn-danger btn-sm">Mua ngay</a>
+                        <button class="btn btn-outline-danger btn-sm btn-wishlist-remove"
+                                th:data-id="${w.product.id}">
+                            <i class="bi bi-heart-fill me-1"></i>Bỏ yêu thích
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+document.querySelectorAll('.btn-wishlist-remove').forEach(btn => {
+    btn.addEventListener('click', function() {
+        const id = this.dataset.id;
+        fetch('/wishlist/toggle/' + id, {
+            method: 'POST',
+            headers: {'X-CSRF-TOKEN': document.cookie.match(/XSRF-TOKEN=([^;]+)/)?.[1] || ''}
+        }).then(() => location.reload());
+    });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><th:block th:replace="~{fragments/layout :: head('Dashboard')}"></th:block></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<div class="container my-4">
+    <h2 class="section-title">Dashboard Quản Lý</h2>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card text-white bg-danger text-center p-3 h-100">
+                <div class="fs-2 fw-bold" th:text="${totalProducts}">0</div>
+                <div class="small"><i class="bi bi-box-seam me-1"></i>Sản Phẩm</div>
+                <a th:href="@{/admin/products}" class="stretched-link"></a>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card text-white bg-dark text-center p-3 h-100">
+                <div class="fs-2 fw-bold" th:text="${totalOrders}">0</div>
+                <div class="small"><i class="bi bi-receipt me-1"></i>Đơn Hàng</div>
+                <a th:href="@{/admin/orders}" class="stretched-link"></a>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card text-white bg-secondary text-center p-3 h-100">
+                <div class="fs-2 fw-bold" th:text="${totalUsers}">0</div>
+                <div class="small"><i class="bi bi-people me-1"></i>Người Dùng</div>
+                <a th:href="@{/admin/users}" class="stretched-link"></a>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card text-white bg-success text-center p-3 h-100">
+                <div class="fs-2 fw-bold" th:text="${#numbers.formatInteger(totalRevenue,0,'COMMA') + 'đ'}">0đ</div>
+                <div class="small"><i class="bi bi-graph-up me-1"></i>Doanh Thu</div>
+                <a th:href="@{/admin/stats}" class="stretched-link"></a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card border-warning text-center p-3">
+                <div class="text-warning fw-bold fs-4" th:text="${pendingOrders}">0</div>
+                <div class="small text-muted">Đơn chờ xử lý</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card border-info text-center p-3">
+                <div class="text-info fw-bold fs-4" th:text="${#numbers.formatInteger(monthRevenue,0,'COMMA') + 'đ'}">0đ</div>
+                <div class="small text-muted">Doanh thu tháng này</div>
+            </div>
+        </div>
+    </div>
+
+    <h5 class="fw-bold mb-3">Đơn hàng gần đây</h5>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small">
+            <thead class="table-danger"><tr><th>#</th><th>Khách hàng</th><th>Tổng tiền</th><th>Trạng thái</th><th>Ngày</th><th></th></tr></thead>
+            <tbody>
+                <tr th:each="o : ${recentOrders}">
+                    <td th:text="${o.id}"></td>
+                    <td th:text="${o.user.username}"></td>
+                    <td th:text="${#numbers.formatInteger(o.totalAmount,0,'COMMA') + 'đ'}"></td>
+                    <td><span class="badge" th:classappend="${o.status == 'COMPLETED' ? 'bg-success' : o.status == 'CANCELLED' ? 'bg-danger' : 'bg-warning text-dark'}" th:text="${o.status}"></span></td>
+                    <td th:text="${#strings.substring(o.orderDate.toString(), 0, 10)}"></td>
+                    <td><a th:href="@{/admin/orders/{id}(id=${o.id})}" class="btn btn-sm btn-outline-danger">Xem</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

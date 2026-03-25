@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Thông Báo')}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container my-5">
+    <h1 class="section-title"><i class="bi bi-bell-fill me-2 text-danger"></i>Thông Báo</h1>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card border-0 shadow-sm rounded-4 mb-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="fs-2">🎉</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Khai trương cửa hàng online!</h5>
+                            <p class="text-muted mb-1">Chào mừng bạn đến với ToanChuc FanShop – nơi hội tụ những sản phẩm dành riêng cho fan Toàn Chức Cao Thủ. Nhân dịp khai trương, tất cả sản phẩm giảm 10%!</p>
+                            <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i>15/03/2025</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 mb-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="fs-2">📦</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Chính sách vận chuyển mới</h5>
+                            <p class="text-muted mb-1">Miễn phí vận chuyển cho đơn hàng từ 500.000đ trở lên trong tháng này.</p>
+                            <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i>01/03/2025</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 mb-3">
+                <div class="card-body">
+                    <div class="d-flex align-items-start gap-3">
+                        <span class="fs-2">🛍️</span>
+                        <div>
+                            <h5 class="fw-bold mb-1">Sản phẩm mới về kho</h5>
+                            <p class="text-muted mb-1">Bộ Figure và Shikishi mới nhất đã có mặt tại shop. Số lượng có hạn!</p>
+                            <small class="text-secondary"><i class="bi bi-calendar3 me-1"></i>10/02/2025</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button id="backToTop" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

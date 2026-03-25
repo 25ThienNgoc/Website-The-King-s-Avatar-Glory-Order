@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Trang Chủ')}"></th:block>
+</head>
+<body>
+
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<!-- Toast thông báo giỏ hàng -->
+<div class="cart-toast">
+    <div id="cartToast" class="toast align-items-center text-bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body"><i class="bi bi-check-circle me-2"></i>Đã thêm vào giỏ hàng!</div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<!-- Sản phẩm nổi bật -->
+<div class="container mb-5">
+    <h2 class="section-title">Mặt Hàng Bạn Có Thể Biết</h2>
+    <div class="row row-cols-2 row-cols-sm-3 row-cols-md-4 row-cols-lg-5 g-3">
+        <div th:each="product : ${products}" class="col">
+            <div class="card product-card h-100 shadow-sm">
+                <a th:href="@{/products/{id}(id=${product.id})}">
+                    <img th:src="${product.image}" th:alt="${product.name}" class="card-img-top"/>
+                </a>
+                <div class="card-body p-2 d-flex flex-column">
+                    <a th:href="@{/products/{id}(id=${product.id})}"
+                       class="card-title small fw-bold text-dark text-decoration-none"
+                       th:text="${product.name}">Tên sản phẩm</a>
+                    <div class="mt-auto pt-1">
+                        <div class="price-old" th:text="${#numbers.formatInteger(product.priceOld,0,'COMMA') + 'đ'}"></div>
+                        <div class="price-new" th:text="${#numbers.formatInteger(product.priceNew,0,'COMMA') + 'đ'}"></div>
+                    </div>
+                    <div class="d-grid gap-1 mt-2">
+                        <a sec:authorize="isAuthenticated()"
+                           th:href="@{/checkout/buy/{id}(id=${product.id})}" class="btn btn-danger btn-sm">Mua ngay</a>
+                        <a sec:authorize="!isAuthenticated()"
+                           th:href="@{/login}" class="btn btn-danger btn-sm">Mua ngay</a>
+                        <button sec:authorize="isAuthenticated()"
+                                class="btn btn-outline-danger btn-sm btn-add-cart"
+                                th:data-id="${product.id}"
+                                th:data-name="${product.name}"
+                                th:data-img="${product.image}"
+                                th:data-price="${product.priceNew}">
+                            <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                        </button>
+                        <a sec:authorize="!isAuthenticated()"
+                           th:href="@{/login}" class="btn btn-outline-secondary btn-sm">
+                            <i class="bi bi-cart-plus"></i> Thêm vào giỏ hàng
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button id="backToTop" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Giới Thiệu')}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container my-5">
+    <h1 class="section-title">Giới Thiệu Về <span class="text-danger">Toàn Chức Cao Thủ</span></h1>
+
+    <!-- Intro card -->
+    <div class="about-intro-card mb-5">
+        <p class="mb-0 fs-5">
+            <strong>Toàn Chức Cao Thủ</strong> là tiểu thuyết eSports của tác giả Hồ Điệp Lam, xoay quanh nhân vật
+            <strong>Diệp Tu</strong> tuyển thủ kỳ cựu bắt đầu lại từ con số 0 với tài khoản
+            <strong>Quân Mạc Tiếu</strong>. Bộ truyện đề cao tinh thần không bỏ cuộc, tình bạn và chiến đấu vì đam mê.
+        </p>
+    </div>
+
+    <!-- Timeline -->
+    <h2 class="section-title mb-4">Câu Chuyện Của Chúng Tôi</h2>
+    <div class="timeline-item">
+        <h5 class="fw-bold text-danger">Khởi Đầu Từ Đam Mê</h5>
+        <p>Giống như hành trình mười năm của Diệp Tu, tình yêu của chúng tôi dành cho Toàn Chức Cao Thủ chưa bao giờ tắt. Shop <strong>Toàn Chức Cao Thủ</strong> ra đời để phục vụ chính cộng đồng fan.</p>
+    </div>
+    <div class="timeline-item">
+        <h5 class="fw-bold text-danger">Gặp Gỡ Những Người Đồng Hành</h5>
+        <p>Từ những con người chỉ là fan đam mê, ngày nay chúng tôi đã có dũng khí đưa <strong>Toàn Chức Cao Thủ</strong> đến với mọi người.</p>
+    </div>
+
+    <!-- Giá trị -->
+    <h2 class="section-title mt-5 mb-4">Những Giá Trị Chúng Tôi Theo Đuổi</h2>
+    <div class="row g-3">
+        <div class="col-6 col-md-3">
+            <div class="card contact-info-card h-100 text-center p-3 border-0 shadow-sm">
+                <i class="bi bi-heart-fill text-danger fs-2 mb-2"></i>
+                <strong>Đam Mê Bất Tận</strong>
+                <p class="small text-muted mt-1 mb-0">Hiểu rõ từng nhân vật, tận trọng từng chi tiết.</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card contact-info-card h-100 text-center p-3 border-0 shadow-sm">
+                <i class="bi bi-gem text-danger fs-2 mb-2"></i>
+                <strong>Chất Lượng Xứng Tầm</strong>
+                <p class="small text-muted mt-1 mb-0">Bán sản phẩm mà chính mình muốn sở hữu.</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card contact-info-card h-100 text-center p-3 border-0 shadow-sm">
+                <i class="bi bi-shield-check text-danger fs-2 mb-2"></i>
+                <strong>Minh Bạch &amp; Tận Tâm</strong>
+                <p class="small text-muted mt-1 mb-0">Công khai rõ ràng, tư vấn tận tình.</p>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card contact-info-card h-100 text-center p-3 border-0 shadow-sm">
+                <i class="bi bi-people-fill text-danger fs-2 mb-2"></i>
+                <strong>Cộng Đồng Fan</strong>
+                <p class="small text-muted mt-1 mb-0">Không lan man, là điểm đến của fan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Callout -->
+    <div class="alert alert-danger text-center mt-5 rounded-4 py-4">
+        <h4 class="fw-bold">Hãy Là Một Phần Của Vinh Quang</h4>
+        <p class="mb-0">Hành trình này không thể thiếu bạn. Hãy kết nối với chúng tôi và hàng ngàn người hâm mộ khác.</p>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button id="backToTop" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

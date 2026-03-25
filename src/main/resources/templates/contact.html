@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Liên Hệ')}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container my-5">
+    <h1 class="section-title">Liên Hệ Với Chúng Tôi</h1>
+    <p class="text-center text-muted mb-4">Bạn có câu hỏi hoặc cần hỗ trợ? Hãy gửi tin nhắn cho chúng tôi!</p>
+
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+                <form id="contactForm" autocomplete="off">
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Họ và tên</label>
+                        <input type="text" name="name" class="form-control" placeholder="Nhập họ và tên" required/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Email</label>
+                        <input type="email" name="email" class="form-control" placeholder="Nhập email" required/>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-semibold">Nội dung tin nhắn</label>
+                        <textarea name="message" class="form-control" rows="4" placeholder="Nhập nội dung..." required></textarea>
+                    </div>
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-danger fw-bold">
+                            <i class="bi bi-send me-1"></i>Gửi
+                        </button>
+                    </div>
+                    <div id="contact-success" class="alert alert-success mt-3 d-none">
+                        <i class="bi bi-check-circle me-1"></i>Cảm ơn bạn đã liên hệ! Chúng tôi sẽ phản hồi sớm nhất.
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thông tin liên hệ -->
+    <div class="row g-3 mt-4 justify-content-center">
+        <div class="col-sm-4 col-md-3">
+            <div class="card contact-info-card text-center border-0 shadow-sm p-3 h-100">
+                <i class="bi bi-geo-alt-fill text-danger fs-2 mb-2"></i>
+                <h6 class="fw-bold">Địa Chỉ</h6>
+                <p class="small text-muted mb-0">1324 Tô Ký, Gò Vấp, TP.HCM</p>
+            </div>
+        </div>
+        <div class="col-sm-4 col-md-3">
+            <div class="card contact-info-card text-center border-0 shadow-sm p-3 h-100">
+                <i class="bi bi-envelope-fill text-danger fs-2 mb-2"></i>
+                <h6 class="fw-bold">Liên Hệ</h6>
+                <p class="small text-muted mb-0">
+                    <a href="mailto:info@ToanChuc.com" class="text-danger">info@ToanChuc.com</a><br/>
+                    <a href="tel:0123456789" class="text-danger">0123456789</a>
+                </p>
+            </div>
+        </div>
+        <div class="col-sm-4 col-md-3">
+            <div class="card contact-info-card text-center border-0 shadow-sm p-3 h-100">
+                <i class="bi bi-clock-fill text-danger fs-2 mb-2"></i>
+                <h6 class="fw-bold">Giờ Làm Việc</h6>
+                <p class="small text-muted mb-0">Thứ Hai – Thứ Sáu<br/>8:00 – 20:00</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button id="backToTop" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+    document.getElementById('contactForm').onsubmit = function (e) {
+        e.preventDefault();
+        var s = document.getElementById('contact-success');
+        s.classList.remove('d-none');
+        setTimeout(() => { s.classList.add('d-none'); this.reset(); }, 3000);
+    };
+</script>
+</body>
+</html>

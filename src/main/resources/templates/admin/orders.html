@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Quản Lý Đơn Hàng')}"></th:block></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<div class="container my-4">
+    <h2 class="section-title">Quản Lý Đơn Hàng</h2>
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+
+    <form th:action="@{/admin/orders}" method="get" class="d-flex gap-2 mb-3">
+        <select name="status" class="form-select form-select-sm" style="width:auto">
+            <option value="">Tất cả</option>
+            <option value="PENDING"   th:selected="${selectedStatus == 'PENDING'}">Chờ xử lý</option>
+            <option value="CONFIRMED" th:selected="${selectedStatus == 'CONFIRMED'}">Đã xác nhận</option>
+            <option value="SHIPPING"  th:selected="${selectedStatus == 'SHIPPING'}">Đang giao</option>
+            <option value="COMPLETED" th:selected="${selectedStatus == 'COMPLETED'}">Hoàn thành</option>
+            <option value="CANCELLED" th:selected="${selectedStatus == 'CANCELLED'}">Đã hủy</option>
+        </select>
+        <button type="submit" class="btn btn-outline-danger btn-sm">Lọc</button>
+    </form>
+
+    <div class="table-responsive">
+        <table class="table table-hover align-middle small">
+            <thead class="table-danger">
+                <tr><th>#</th><th>Khách hàng</th><th>Người nhận</th><th>Tổng tiền</th><th>Thanh toán</th><th>Trạng thái</th><th>Ngày</th><th></th></tr>
+            </thead>
+            <tbody>
+                <tr th:each="o : ${orders}">
+                    <td th:text="${o.id}"></td>
+                    <td th:text="${o.user.username}"></td>
+                    <td th:text="${o.receiverName}"></td>
+                    <td th:text="${#numbers.formatInteger(o.totalAmount,0,'COMMA') + 'đ'}"></td>
+                    <td th:text="${o.paymentMethod}"></td>
+                    <td><span class="badge"
+                              th:classappend="${o.status == 'COMPLETED' ? 'bg-success' : o.status == 'CANCELLED' ? 'bg-danger' : o.status == 'SHIPPING' ? 'bg-info text-dark' : 'bg-warning text-dark'}"
+                              th:text="${o.status}"></span></td>
+                    <td th:text="${#strings.substring(o.orderDate.toString(), 0, 10)}"></td>
+                    <td><a th:href="@{/admin/orders/{id}(id=${o.id})}" class="btn btn-sm btn-outline-danger">Chi tiết</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
