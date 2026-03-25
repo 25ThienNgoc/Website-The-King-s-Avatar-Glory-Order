@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head><th:block th:replace="~{fragments/layout :: head('Thống Kê Doanh Thu')}"></th:block></head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<div class="container my-4">
+    <h2 class="section-title">Thống Kê Doanh Thu</h2>
+
+    <form th:action="@{/admin/stats}" method="get" class="d-flex gap-2 mb-4 align-items-end flex-wrap">
+        <div>
+            <label class="form-label small fw-bold mb-1">Tháng</label>
+            <select name="month" class="form-select form-select-sm">
+                <option th:each="m : ${#numbers.sequence(1,12)}" th:value="${m}" th:text="${'Tháng ' + m}" th:selected="${month == m}"></option>
+            </select>
+        </div>
+        <div>
+            <label class="form-label small fw-bold mb-1">Năm</label>
+            <select name="year" class="form-select form-select-sm">
+                <option th:each="y : ${#numbers.sequence(2024,2026)}" th:value="${y}" th:text="${y}" th:selected="${year == y}"></option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-danger btn-sm">Xem</button>
+    </form>
+
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card text-center p-3 border-success">
+                <div class="text-success fw-bold fs-4" th:text="${#numbers.formatInteger(totalRevenue,0,'COMMA') + 'đ'}"></div>
+                <div class="small text-muted">Tổng doanh thu</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card text-center p-3 border-info">
+                <div class="text-info fw-bold fs-4" th:text="${#numbers.formatInteger(monthRevenue,0,'COMMA') + 'đ'}"></div>
+                <div class="small text-muted" th:text="'Tháng ' + ${month} + '/' + ${year}"></div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card text-center p-3 border-dark">
+                <div class="fw-bold fs-4" th:text="${totalOrders}"></div>
+                <div class="small text-muted">Tổng đơn</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card text-center p-3 border-warning">
+                <div class="text-warning fw-bold fs-4" th:text="${pendingOrders}"></div>
+                <div class="small text-muted">Chờ xử lý</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-2">
+            <div class="card text-center p-3 border-danger">
+                <div class="text-danger fw-bold fs-4" th:text="${cancelledOrders}"></div>
+                <div class="small text-muted">Đã hủy</div>
+            </div>
+        </div>
+    </div>
+</div>
+<div th:replace="~{fragments/layout :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Đăng Nhập')}"></th:block>
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-sm-10 col-md-6 col-lg-4">
+            <div class="card shadow-sm border-0 rounded-4">
+                <div class="card-body p-4">
+                    <h3 class="text-center fw-bold text-danger mb-4">Đăng Nhập</h3>
+
+                    <div th:if="${param.error}" class="alert alert-danger py-2">
+                        <i class="bi bi-exclamation-circle me-1"></i>Tên đăng nhập hoặc mật khẩu không đúng.
+                    </div>
+                    <div th:if="${param.registered}" class="alert alert-success py-2">
+                        <i class="bi bi-check-circle me-1"></i>Đăng ký thành công! Vui lòng đăng nhập.
+                    </div>
+                    <div th:if="${param.logout}" class="alert alert-info py-2">
+                        <i class="bi bi-info-circle me-1"></i>Đã đăng xuất thành công.
+                    </div>
+
+                    <form th:action="@{/login}" method="post">
+                        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Tên đăng nhập</label>
+                            <input type="text" name="username" class="form-control" placeholder="Nhập tên đăng nhập" required/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Mật khẩu</label>
+                            <input type="password" name="password" class="form-control" placeholder="Nhập mật khẩu" required/>
+                        </div>
+                        <div class="d-grid mb-3">
+                            <button type="submit" class="btn btn-danger fw-bold">ĐĂNG NHẬP</button>
+                        </div>
+                    </form>
+
+                    <div class="text-center text-muted my-2">— HOẶC —</div>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-sm"><i class="bi bi-facebook me-1"></i>Đăng nhập Facebook</button>
+                        <button class="btn btn-danger btn-sm"><i class="bi bi-google me-1"></i>Đăng nhập Google</button>
+                    </div>
+                    <p class="text-center mt-3 mb-0 small">
+                        Chưa có tài khoản? <a th:href="@{/register}" class="text-danger fw-semibold">Đăng ký</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

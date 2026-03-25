@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <th:block th:replace="~{fragments/layout :: head('Giỏ Hàng')}"></th:block>
+</head>
+<body>
+<div th:replace="~{fragments/layout :: header}"></div>
+<div th:replace="~{fragments/layout :: nav}"></div>
+
+<div class="container my-5">
+    <h2 class="section-title"><i class="bi bi-cart3 me-2"></i>Giỏ Hàng Của Bạn</h2>
+
+    <!-- Bảng giỏ hàng (render bằng JS) -->
+    <div id="cart-list"></div>
+
+    <!-- Footer giỏ hàng -->
+    <div id="cart-footer" class="d-none">
+        <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+            <h5 class="text-danger fw-bold mb-0" id="cart-total"></h5>
+            <div class="d-flex gap-2">
+                <a th:href="@{/products}" class="btn btn-outline-secondary">
+                    <i class="bi bi-arrow-left me-1"></i>Tiếp tục mua
+                </a>
+                <button id="checkout-btn" class="btn btn-danger">
+                    <i class="bi bi-credit-card me-1"></i>Thanh toán
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Toast thông báo thanh toán -->
+<div class="position-fixed top-0 end-0 p-3" style="z-index:9999">
+    <div id="checkoutToast" class="toast align-items-center text-bg-warning border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body"><i class="bi bi-info-circle me-2"></i>Chức năng thanh toán chưa được hoàn thiện.</div>
+            <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments/layout :: footer}"></div>
+<button id="backToTop" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    renderCart();
+    document.getElementById('checkout-btn')?.addEventListener('click', function () {
+        new bootstrap.Toast(document.getElementById('checkoutToast')).show();
+    });
+});
+</script>
+</body>
+</html>
