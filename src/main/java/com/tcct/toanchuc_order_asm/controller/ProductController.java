@@ -1,7 +1,10 @@
 package com.tcct.toanchuc_order_asm.controller;
 
 import com.tcct.toanchuc_order_asm.service.ProductService;
+import com.tcct.toanchuc_order_asm.service.WishlistService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
@@ -11,6 +14,7 @@ import org.springframework.web.bind.annotation.*;
 @RequiredArgsConstructor
 public class ProductController {
     private final ProductService productService;
+    private final WishlistService wishlistService;
 
     @GetMapping
     public String listProducts(
@@ -19,7 +23,6 @@ public class ProductController {
             @RequestParam(required = false) Double maxPrice,
             @RequestParam(required = false) String sort,
             Model model) {
-
         var products = productService.getFiltered(category, minPrice, maxPrice, sort);
         model.addAttribute("products", products);
         model.addAttribute("selectedCategory", category);
@@ -30,8 +33,15 @@ public class ProductController {
     }
 
     @GetMapping("/{id}")
-    public String productDetail(@PathVariable Long id, Model model) {
+    public String productDetail(@PathVariable Long id,
+                                @AuthenticationPrincipal UserDetails userDetails,
+                                Model model) {
         productService.getProductById(id).ifPresent(p -> model.addAttribute("product", p));
+        if (userDetails != null) {
+            model.addAttribute("wishlisted", wishlistService.isWishlisted(userDetails.getUsername(), id));
+        } else {
+            model.addAttribute("wishlisted", false);
+        }
         return "product-detail";
     }
 

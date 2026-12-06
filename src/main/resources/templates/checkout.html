@@ -44,15 +44,14 @@
                     </div>
                     <div class="col-12">
                         <label class="form-label fw-bold">Phương thức thanh toán</label>
-                        <div class="d-flex gap-4">
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="paymentMethod" value="COD" checked/>
-                                <label class="form-check-label"><i class="bi bi-cash me-1"></i>Thanh toán khi nhận hàng (COD)</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="paymentMethod" value="BANK"/>
-                                <label class="form-check-label"><i class="bi bi-bank me-1"></i>Chuyển khoản</label>
-                            </div>
+                        <input type="hidden" name="paymentMethod" value="QR"/>
+                        <div class="border rounded p-3 bg-light text-center">
+                            <p class="fw-bold mb-2"><i class="bi bi-qr-code me-1"></i>Quét mã QR để thanh toán</p>
+                            <!-- QR tĩnh — thay bằng QR thật của bạn -->
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=ToanChucFanShop-Thanhtoan"
+                                 alt="QR Code" class="rounded border mb-2" style="width:180px;height:180px"/>
+                            <p class="small text-muted mb-0">Ngân hàng: <strong>Vietcombank</strong> — STK: <strong>1234567890</strong></p>
+                            <p class="small text-muted">Nội dung: <strong>TCCT + Tên của bạn</strong></p>
                         </div>
                     </div>
                     <div class="col-12">
