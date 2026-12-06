@@ -3,6 +3,20 @@
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <th:block th:replace="~{fragments/layout :: head('Chi Tiết Sản Phẩm')}"></th:block>
+    <style>
+        .img-wrapper { position: relative; display: inline-block; }
+        .btn-heart {
+            position: absolute; top: 10px; right: 10px;
+            background: rgba(255,255,255,0.85); border: none;
+            border-radius: 50%; width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.3rem; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,.2);
+            transition: transform .2s;
+        }
+        .btn-heart:hover { transform: scale(1.15); }
+        .btn-heart.active { color: #c90000; }
+        .btn-heart:not(.active) { color: #aaa; }
+    </style>
 </head>
 <body>
 <div th:replace="~{fragments/layout :: header}"></div>
@@ -18,83 +32,66 @@
 </div>
 
 <div class="container my-5" th:if="${product != null}">
-    <!-- Breadcrumb -->
     <nav aria-label="breadcrumb" class="mb-3">
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a th:href="@{/}" class="text-danger">Trang chủ</a></li>
             <li class="breadcrumb-item"><a th:href="@{/products}" class="text-danger">Sản phẩm</a></li>
-            <li class="breadcrumb-item active" th:text="${product.name}">Chi tiết</li>
+            <li class="breadcrumb-item active" th:text="${product.name}"></li>
         </ol>
     </nav>
 
     <div class="row g-4">
-        <!-- Ảnh sản phẩm -->
+        <!-- Ảnh + icon trái tim -->
         <div class="col-md-5 text-center">
-            <img th:src="${product.image}" th:alt="${product.name}"
-                 class="img-fluid rounded-3 shadow" style="max-height:400px;object-fit:cover;"/>
+            <div class="img-wrapper">
+                <img th:src="${product.image}" th:alt="${product.name}"
+                     class="img-fluid rounded-3 shadow" style="max-height:400px;object-fit:contain;background:#f8f8f8"/>
+                <!-- Icon trái tim chỉ hiện khi đã đăng nhập -->
+                <button sec:authorize="isAuthenticated()"
+                        class="btn-heart"
+                        th:classappend="${wishlisted} ? ' active' : ''"
+                        th:data-id="${product.id}"
+                        th:title="${wishlisted} ? 'Bỏ yêu thích' : 'Thêm yêu thích'"
+                        id="heartBtn">
+                    <i class="bi" th:classappend="${wishlisted} ? ' bi-heart-fill' : ' bi-heart'"></i>
+                </button>
+            </div>
         </div>
 
-        <!-- Thông tin sản phẩm -->
+        <!-- Thông tin -->
         <div class="col-md-7">
-            <h2 class="fw-bold" th:text="${product.name}">Tên sản phẩm</h2>
-
+            <h2 class="fw-bold" th:text="${product.name}"></h2>
             <div class="d-flex align-items-center gap-3 my-3">
                 <span class="price-old fs-5" th:text="${#numbers.formatInteger(product.priceOld,0,'COMMA') + 'đ'}"></span>
                 <span class="price-new fs-3" th:text="${#numbers.formatInteger(product.priceNew,0,'COMMA') + 'đ'}"></span>
             </div>
-
-            <p class="text-muted" th:text="${product.description}">Mô tả sản phẩm</p>
-
-            <!-- Meta badges -->
+            <p class="text-muted" th:text="${product.description}"></p>
             <div class="d-flex flex-wrap gap-2 mb-4">
-                <span class="badge bg-warning text-dark">
-                    <i class="bi bi-star-fill me-1"></i><span th:text="${product.rating}">5/5</span>
-                </span>
-                <span class="badge bg-secondary">
-                    <i class="bi bi-bag-check me-1"></i>Đã bán: <span th:text="${product.sold}">0</span>
-                </span>
-                <span class="badge bg-success">
-                    <i class="bi bi-box-seam me-1"></i>Còn: <span th:text="${product.stock}">0</span>
-                </span>
-                <span class="badge bg-info text-dark">
-                    <i class="bi bi-truck me-1"></i>Ship: <span th:text="${product.ship}">0đ</span>
-                </span>
+                <span class="badge bg-warning text-dark"><i class="bi bi-star-fill me-1"></i><span th:text="${product.rating}"></span></span>
+                <span class="badge bg-secondary"><i class="bi bi-bag-check me-1"></i>Đã bán: <span th:text="${product.sold}"></span></span>
+                <span class="badge bg-success"><i class="bi bi-box-seam me-1"></i>Còn: <span th:text="${product.stock}"></span></span>
+                <span class="badge bg-info text-dark"><i class="bi bi-truck me-1"></i>Ship: <span th:text="${product.ship}"></span></span>
             </div>
 
-            <!-- Nút hành động -->
             <div class="d-flex gap-3 flex-wrap">
                 <button sec:authorize="isAuthenticated()"
                         class="btn btn-outline-danger btn-lg btn-add-cart"
-                        th:data-id="${product.id}"
-                        th:data-name="${product.name}"
-                        th:data-img="${product.image}"
-                        th:data-price="${product.priceNew}">
-                    <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ hàng
+                        th:data-id="${product.id}" th:data-name="${product.name}"
+                        th:data-img="${product.image}" th:data-price="${product.priceNew}">
+                    <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ
                 </button>
-                <a sec:authorize="!isAuthenticated()" th:href="@{/login}"
-                   class="btn btn-outline-secondary btn-lg">
+                <a sec:authorize="isAuthenticated()"
+                   th:href="@{/checkout/buy/{id}(id=${product.id})}" class="btn btn-danger btn-lg">
+                    <i class="bi bi-lightning me-1"></i>Mua ngay
+                </a>
+                <a sec:authorize="!isAuthenticated()" th:href="@{/login}" class="btn btn-danger btn-lg">
                     <i class="bi bi-lock me-1"></i>Đăng nhập để mua
                 </a>
-                <a sec:authorize="isAuthenticated()"
-                   th:href="@{/checkout/buy/{id}(id=${product.id})}"
-                   class="btn btn-danger btn-lg">
-                    <i class="bi bi-lightning me-1"></i>Mua ngay
-                </a>
-                <a sec:authorize="!isAuthenticated()" th:href="@{/login}"
-                   class="btn btn-danger btn-lg">
-                    <i class="bi bi-lightning me-1"></i>Mua ngay
-                </a>
-                <button sec:authorize="isAuthenticated()"
-                        class="btn btn-outline-secondary btn-lg btn-wishlist"
-                        th:data-id="${product.id}">
-                    <i class="bi bi-heart me-1"></i>Yêu thích
-                </button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Không tìm thấy -->
 <div class="container text-center py-5" th:if="${product == null}">
     <i class="bi bi-emoji-frown display-1 text-muted"></i>
     <h3 class="mt-3">Không tìm thấy sản phẩm</h3>
@@ -105,22 +102,33 @@
 <button id="backToTop" title="Lên đầu trang"><i class="bi bi-arrow-up"></i></button>
 <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
 <script sec:authorize="isAuthenticated()">
-const wishlistBtn = document.querySelector('.btn-wishlist');
-if (wishlistBtn) {
-    wishlistBtn.addEventListener('click', function() {
+(function() {
+    const btn = document.getElementById('heartBtn');
+    if (!btn) return;
+    const csrf = document.querySelector('meta[name="_csrf"]')?.content || '';
+    const csrfHeader = document.querySelector('meta[name="_csrf_header"]')?.content || 'X-CSRF-TOKEN';
+
+    btn.addEventListener('click', function () {
         const id = this.dataset.id;
         fetch('/wishlist/toggle/' + id, {
             method: 'POST',
-            headers: {'X-CSRF-TOKEN': document.querySelector('meta[name=_csrf]')?.content || ''}
-        }).then(r => r.json()).then(data => {
-            this.innerHTML = data.added
-                ? '<i class="bi bi-heart-fill me-1"></i>Đã yêu thích'
-                : '<i class="bi bi-heart me-1"></i>Yêu thích';
-            this.classList.toggle('btn-danger', data.added);
-            this.classList.toggle('btn-outline-secondary', !data.added);
+            headers: { [csrfHeader]: csrf }
+        })
+        .then(r => r.json())
+        .then(data => {
+            const icon = btn.querySelector('i');
+            if (data.added) {
+                btn.classList.add('active');
+                icon.className = 'bi bi-heart-fill';
+                btn.title = 'Bỏ yêu thích';
+            } else {
+                btn.classList.remove('active');
+                icon.className = 'bi bi-heart';
+                btn.title = 'Thêm yêu thích';
+            }
         });
     });
-}
+})();
 </script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 package com.tcct.toanchuc_order_asm.config;
 
+import com.tcct.toanchuc_order_asm.config.OAuth2LoginSuccessHandler;
 import com.tcct.toanchuc_order_asm.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
@@ -18,6 +19,7 @@ import org.springframework.security.web.authentication.AuthenticationSuccessHand
 public class SecurityConfig {
 
     private final CustomUserDetailsService userDetailsService;
+    private final OAuth2LoginSuccessHandler oAuth2LoginSuccessHandler;
 
     @Bean
     public PasswordEncoder passwordEncoder() {
@@ -43,7 +45,7 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-                .authenticationProvider(authProvider())
+            .authenticationProvider(authProvider())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/", "/home", "/products/**", "/css/**", "/js/**",
                         "/images/**", "/register", "/login", "/contact", "/about",
@@ -57,6 +59,10 @@ public class SecurityConfig {
                 .loginPage("/login")
                 .successHandler(roleBasedSuccessHandler())
                 .permitAll()
+            )
+            .oauth2Login(oauth -> oauth
+                .loginPage("/login")
+                .successHandler(oAuth2LoginSuccessHandler)
             )
             .logout(logout -> logout
                 .logoutSuccessUrl("/")

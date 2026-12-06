@@ -9,6 +9,7 @@ import com.tcct.toanchuc_order_asm.repository.WishlistRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 
 @Service
@@ -18,6 +19,7 @@ public class WishlistService {
     private final UserRepository userRepository;
     private final ProductRepository productRepository;
 
+    @Transactional(readOnly = true)
     public List<Wishlist> getByUsername(String username) {
         return userRepository.findByUsername(username)
                 .map(wishlistRepository::findByUser)
